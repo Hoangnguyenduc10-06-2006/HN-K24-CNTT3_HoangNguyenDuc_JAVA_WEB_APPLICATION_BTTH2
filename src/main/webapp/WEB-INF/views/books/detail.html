@@ -1,0 +1,16 @@
+<html layout:decorate="layout/layout" xmlns:layout="http://www.w3.org/1999/xhtml">
+<body>
+
+<div layout:fragment="content">
+
+    <p>ID: <span th:text="${book.id}"></span></p>
+    <p>Tên: <span th:text="${book.name}"></span></p>
+    <p>Tác giả: <span th:text="${book.author}"></span></p>
+    <p>Giá: <span th:text="${book.price}"></span></p>
+
+    <a th:href="@{/books}">Quay lại</a>
+
+</div>
+
+</body>
+</html>

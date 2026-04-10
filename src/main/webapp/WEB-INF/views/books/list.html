@@ -1,0 +1,30 @@
+<html layout:decorate="layout/layout" xmlns:layout="http://www.w3.org/1999/xhtml">
+<body>
+
+<div layout:fragment="content">
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Tên</th>
+            <th>Tác giả</th>
+            <th>Giá</th>
+            <th>chi tiết</th>
+        </tr>
+
+        <tr th:each="b : ${books}"
+            th:class="${b.price >= 300000} ? 'highlight' : ''">
+
+            <td th:text="${b.id}"></td>
+            <td th:text="${b.name}"></td>
+            <td th:text="${b.author}"></td>
+            <td th:text="${b.price}"></td>
+            <td >
+                <a th:href="@{/books/{id}(id=${b.id})}">chi tiết sản phẩm</a>
+            </td>
+        </tr>
+    </table>
+
+</div>
+</body>
+</html>
